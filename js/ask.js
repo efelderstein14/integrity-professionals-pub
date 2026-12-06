@@ -22,11 +22,11 @@
     var email = form.querySelector('input[name="email"]');
     var first = null;
     if (!name.value.trim()) {
-      setError(name, 'Add your name so Oscar knows who he is writing to.');
+      setError(name, 'Add your name so Oscar knows who he is meeting.');
       first = first || name;
     } else setError(name, '');
     if (!email.value.trim()) {
-      setError(email, 'Add your email so Oscar can reply.');
+      setError(email, 'Add your email so we can send your meeting details.');
       first = first || email;
     } else if (!EMAIL.test(email.value.trim())) {
       setError(email, 'That email looks incomplete. Check for a missing @ or ending.');
@@ -73,11 +73,11 @@
       var btn = form.querySelector('[type="submit"]');
       btn.setAttribute('aria-busy', 'true');
       btn.disabled = true;
-      status.textContent = 'Sending to Oscar…';
+      status.textContent = 'Opening the calendar…';
       var first = form.querySelector('input[name="name"]').value.trim().split(/\s+/)[0];
       try { sessionStorage.setItem('ip-first-name', first); } catch (err) {}
       setTimeout(function () {
-        window.location.href = 'thank-you-question.html';
+        window.location.href = 'book.html';
       }, 500);
     });
   });
