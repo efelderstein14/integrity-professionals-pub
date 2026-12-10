@@ -22,7 +22,7 @@
     var email = form.querySelector('input[name="email"]');
     var first = null;
     if (!name.value.trim()) {
-      setError(name, 'Add your name so Oscar knows who he is meeting.');
+      setError(name, 'Add your name so we know who we are meeting.');
       first = first || name;
     } else setError(name, '');
     if (!email.value.trim()) {
