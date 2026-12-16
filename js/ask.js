@@ -73,7 +73,7 @@
       var btn = form.querySelector('[type="submit"]');
       btn.setAttribute('aria-busy', 'true');
       btn.disabled = true;
-      status.textContent = 'Opening the calendar…';
+      status.textContent = 'One moment…';
       var first = form.querySelector('input[name="name"]').value.trim().split(/\s+/)[0];
       try { sessionStorage.setItem('ip-first-name', first); } catch (err) {}
       setTimeout(function () {
