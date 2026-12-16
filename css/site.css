@@ -212,3 +212,4 @@ p{margin:0}
 /* Phone: keep the hero form above the fold */
 @media (min-width:560px){header.sheet{padding-top:2.5rem}}
 @media (max-width:559px){header.sheet{padding-top:1.5rem}.masthead{margin-bottom:1.5rem;padding-bottom:1rem}.ask{margin-top:1.5rem}}
+.widget-slot--contact{border-style:solid;min-height:auto;padding:3rem 2rem}
