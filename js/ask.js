@@ -25,6 +25,7 @@
   function checkStepOne(form) {
     var name = form.querySelector('input[name="name"]');
     var email = form.querySelector('input[name="email"]');
+    var phone = form.querySelector('input[name="phone"]');
     var first = null;
     if (!name.value.trim()) {
       setError(name, 'Add your name so we know who we are meeting.');
@@ -37,6 +38,14 @@
       setError(email, 'That email looks incomplete. Check for a missing @ or ending.');
       first = first || email;
     } else setError(email, '');
+    var digits = phone.value.replace(/\D/g, '');
+    if (!digits) {
+      setError(phone, 'Add your phone number so we can reach you.');
+      first = first || phone;
+    } else if (digits.length < 10 || digits.length > 15) {
+      setError(phone, 'That number looks incomplete. Include the area code.');
+      first = first || phone;
+    } else setError(phone, '');
     if (first) first.focus();
     return !first;
   }
@@ -67,6 +76,7 @@
       first_name: parts[0] || '',
       last_name: parts.slice(1).join(' '),
       email: val('input[name="email"]'),
+      phone: val('input[name="phone"]'),
       headache: val('input[name="headache"]:checked'),
       note: val('[name="note"]'),
       form: form.id,
