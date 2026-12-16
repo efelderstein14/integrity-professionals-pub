@@ -84,7 +84,7 @@ p{margin:0}
 .ask__legend{font-weight:800;font-size:1.25rem;letter-spacing:-.01em;margin-bottom:var(--space-2);padding:0}
 .ask__progress{font-size:.875rem;font-weight:700;color:var(--ink-2);margin-bottom:.75rem}
 .fields{display:grid;gap:.875rem;grid-template-columns:1fr}
-@media (min-width:560px){.fields--two{grid-template-columns:1fr 1fr}}
+@media (min-width:560px){.fields--two{grid-template-columns:1fr 1fr}.fields--two .field--wide{grid-column:1/-1}}
 .field label{display:block;font-size:.875rem;font-weight:700;margin-bottom:.375rem}
 .field input,.field textarea{width:100%;font:inherit;font-size:1.125rem;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:0;padding:.75rem .875rem;min-height:3.25rem}
 .field textarea{min-height:6rem;resize:vertical}
