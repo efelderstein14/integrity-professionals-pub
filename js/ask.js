@@ -4,7 +4,7 @@
   // GoHighLevel inbound webhook. Paste the URL from the workflow's
   // "Inbound Webhook" trigger here. Left empty, the form still works
   // but sends nothing.
-  var WEBHOOK_URL = 'https://services.leadconnectorhq.com/hooks/p025vaOqwal5fshPi0FP/webhook-trigger/1fd2810b-37ee-48b6-8df5-b217e27a5721';
+  var WEBHOOK_URL = 'https://services.leadconnectorhq.com/hooks/p025vaOqwal5fshPi0FP/webhook-trigger/e576e31b-64f0-46eb-8da6-0d7d4e57e330';
 
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
