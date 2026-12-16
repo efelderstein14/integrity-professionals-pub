@@ -1,6 +1,11 @@
 // Two-step question form. In GHL this becomes a native multi-step form;
 // this script mirrors its behaviour for the static build.
 (function () {
+  // GoHighLevel inbound webhook. Paste the URL from the workflow's
+  // "Inbound Webhook" trigger here. Left empty, the form still works
+  // but sends nothing.
+  var WEBHOOK_URL = '';
+
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   function setError(input, message) {
@@ -46,6 +51,38 @@
     if (target) target.focus();
   }
 
+  // Sends the answers as a simple form post (no CORS preflight), with
+  // keepalive so it survives the page change. Never blocks the visitor:
+  // resolves on success, failure or after 1.5 seconds.
+  function send(form) {
+    if (!WEBHOOK_URL) return Promise.resolve();
+    var val = function (sel) {
+      var el = form.querySelector(sel);
+      return el ? el.value.trim() : '';
+    };
+    var name = val('input[name="name"]');
+    var parts = name.split(/\s+/);
+    var data = new URLSearchParams({
+      name: name,
+      first_name: parts[0] || '',
+      last_name: parts.slice(1).join(' '),
+      email: val('input[name="email"]'),
+      headache: val('input[name="headache"]:checked'),
+      note: val('[name="note"]'),
+      form: form.id,
+      page: window.location.href,
+      submitted_at: new Date().toISOString()
+    });
+    var post = fetch(WEBHOOK_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      keepalive: true,
+      body: data
+    }).catch(function () {});
+    var timeout = new Promise(function (r) { setTimeout(r, 1500); });
+    return Promise.race([post, timeout]);
+  }
+
   document.querySelectorAll('[data-ask]').forEach(function (form) {
     var status = form.querySelector('.ask__status');
 
@@ -76,9 +113,9 @@
       status.textContent = 'One moment…';
       var first = form.querySelector('input[name="name"]').value.trim().split(/\s+/)[0];
       try { sessionStorage.setItem('ip-first-name', first); } catch (err) {}
-      setTimeout(function () {
+      send(form).then(function () {
         window.location.href = 'book.html';
-      }, 500);
+      });
     });
   });
 })();
