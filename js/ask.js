@@ -28,11 +28,11 @@
     var phone = form.querySelector('input[name="phone"]');
     var first = null;
     if (!name.value.trim()) {
-      setError(name, 'Add your name so we know who we are meeting.');
+      setError(name, 'Add your name so we know who to ask for.');
       first = first || name;
     } else setError(name, '');
     if (!email.value.trim()) {
-      setError(email, 'Add your email so we can send your meeting details.');
+      setError(email, 'Add your email so we can follow up.');
       first = first || email;
     } else if (!EMAIL.test(email.value.trim())) {
       setError(email, 'That email looks incomplete. Check for a missing @ or ending.');
@@ -40,7 +40,7 @@
     } else setError(email, '');
     var digits = phone.value.replace(/\D/g, '');
     if (!digits) {
-      setError(phone, 'Add your phone number so we can reach you.');
+      setError(phone, 'Add your phone number so we can call you back.');
       first = first || phone;
     } else if (digits.length < 10 || digits.length > 15) {
       setError(phone, 'That number looks incomplete. Include the area code.');
@@ -124,7 +124,7 @@
       var first = form.querySelector('input[name="name"]').value.trim().split(/\s+/)[0];
       try { sessionStorage.setItem('ip-first-name', first); } catch (err) {}
       send(form).then(function () {
-        window.location.href = 'book.html';
+        window.location.href = 'thank-you-question.html';
       });
     });
   });
