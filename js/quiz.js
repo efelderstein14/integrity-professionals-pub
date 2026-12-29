@@ -5,7 +5,7 @@
   // workflow's "Inbound Webhook" trigger here. Use a separate workflow from
   // the one in ask.js, so quiz leads get the checklist email.
   // While this is empty, the live site will not accept quiz leads.
-  var WEBHOOK_URL = '';
+  var WEBHOOK_URL = 'https://services.leadconnectorhq.com/hooks/p025vaOqwal5fshPi0FP/webhook-trigger/yWRxPaQUQyXDY7ZmkofC';
 
   // "Yes" is the good answer. "No" and "Not sure" both count as a place to check.
   var QUESTIONS = [
