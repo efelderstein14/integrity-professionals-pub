@@ -167,6 +167,7 @@
     status.textContent = 'One moment…';
     (WEBHOOK_URL ? send() : Promise.resolve()).then(function () {
       try { sessionStorage.setItem('ip-first-name', form.elements.name.value.trim()); } catch (err) {}
+      try { sessionStorage.setItem('ip-quiz-sent', '1'); } catch (err) {} // tells the thank-you page to count a Meta Lead
       window.location.href = 'thank-you-quiz.html';
     }).catch(function () {
       btn.disabled = false;

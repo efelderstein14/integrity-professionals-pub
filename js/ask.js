@@ -124,6 +124,7 @@
       var first = form.querySelector('input[name="name"]').value.trim().split(/\s+/)[0];
       try { sessionStorage.setItem('ip-first-name', first); } catch (err) {}
       send(form).then(function () {
+        try { sessionStorage.setItem('ip-ask-sent', '1'); } catch (err) {} // tells the thank-you page to count a Meta Contact
         window.location.href = 'thank-you-question.html';
       });
     });
